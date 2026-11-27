@@ -362,6 +362,7 @@ filtered_bibtex_keywords:
     html,
     inspirehep_id,
     pdf,
+    podcast,
     poster,
     preview,
     selected,
