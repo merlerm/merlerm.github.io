@@ -88,6 +88,9 @@ ninja.data = [{
           section: "News",},{id: "news-we-released-a-new-preprint-empiric-experiment-driven-learning-of-residual-world-models-for-robot-planning-this-was-a-great-project-led-by-yichao-liang",
           title: 'We released a new preprint: EMPIRIC: Experiment-Driven Learning of Residual World Models for...',
           description: "",
+          section: "News",},{id: "news-bowen-li-and-i-talked-about-coding-agents-for-generalized-task-and-motion-planning-problems-on-the-robopapers-podcast-the-full-episode-is-on-youtube-and-spotify",
+          title: 'Bowen Li and I talked about Coding Agents for Generalized Task and Motion...',
+          description: "",
           section: "News",},{
         id: 'social-email',
         title: 'email',
