@@ -1342,7 +1342,7 @@ function select(k, opts = {}) {
   syncChrome();
   if (state.view === "map") {
     if (k && NODE[k]) flyTo(camFor(k), opts.instant ? 0 : 750);
-    else if (!k) flyTo(restCam(), opts.instant ? 0 : 750);
+    else if (!k && !opts.stay) flyTo(restCam(), opts.instant ? 0 : 750);
   }
   if (opts.focus && k && NODE[k]) world.querySelector(`[data-k="${k}"]`)?.focus({ preventScroll: true });
 }
@@ -1364,6 +1364,8 @@ document.addEventListener("click", (ev) => {
     return;
   }
   const b = ev.target.closest("button");
+  // a click on the empty map closes the open entry and leaves the view where it is
+  if (!b && state.sel && state.view === "map" && ev.target.closest("#stage")) return select(null, { stay: true });
   if (!b) return;
   if (b.dataset.k) return select(state.sel === b.dataset.k ? null : b.dataset.k);
   if (b.dataset.go) {

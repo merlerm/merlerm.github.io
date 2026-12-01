@@ -655,7 +655,26 @@ body.ow-entries .owm-row{opacity:0;transition:transform .55s,opacity .25s}
         col = Pn.querySelector(".owf");
       Pn.classList.toggle("ow-scrolls", !!col && col.scrollHeight > col.clientHeight + 4);
     };
-    addEventListener("pointerdown", finish, true);
+    // a press while text is still appearing only shows the rest of it; the click it makes does nothing else
+    let skipped = false;
+    addEventListener(
+      "pointerdown",
+      () => {
+        skipped = !!typing;
+        finish();
+      },
+      true
+    );
+    addEventListener(
+      "click",
+      (e) => {
+        if (!skipped) return;
+        skipped = false;
+        e.stopPropagation();
+        e.preventDefault();
+      },
+      true
+    );
     document.addEventListener("shiplog-fold", () => overflow());
 
     ctx.on("highlight", () => {
