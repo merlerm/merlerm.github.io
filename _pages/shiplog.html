@@ -1,0 +1,68 @@
+---
+layout: none
+permalink: /shiplog/
+title: ship log
+nav: false
+---
+
+<!doctype html>
+<html lang="en" data-theme="night" data-reticle="off" class="boot">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ship log · {{ site.first_name }} {{ site.last_name }}</title>
+    <meta name="description" content="How the papers of {{ site.first_name }} {{ site.last_name }} connect, in a ship log inspired by Outer Wilds." />
+    <link rel="canonical" href="{{ page.url | absolute_url }}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cabin:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ '/assets/shiplog/shiplog.css' | relative_url | bust_file_cache }}" />
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"
+      integrity="sha512-vc58qvvBdrDR4etbxMdlTt4GBQk1qjvyORR2nrsPsFPyrs+/u5c3+1Ct6upOgdZoIl7eq6k3a1UPDSNAQi/32A=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+  </head>
+  <body>
+    <div
+      id="stage"
+      aria-label="Map of papers. Drag an entry to move it. Arrow keys move between connected entries, E or Enter opens the entry under the centre, Escape closes it, Shift and Control change the zoom, C opens Map Mode, L shows the papers as a list."
+    >
+      <div id="world"><svg id="edges" aria-hidden="true"></svg></div>
+    </div>
+    <div class="reticle h" aria-hidden="true"></div>
+    <div class="reticle v" aria-hidden="true"></div>
+    <div class="fade" aria-hidden="true"></div>
+    <div class="screen" aria-hidden="true"></div>
+
+    <nav class="hud" aria-label="Ship log controls">
+      <div class="prompts">
+        <button class="pr" data-view-toggle><span>List Mode</span><kbd>L</kbd></button>
+        <a class="pr" href="{{ '/publications/' | relative_url }}" data-leave><span>Leave Ship Log</span><kbd>Q</kbd></a>
+      </div>
+    </nav>
+    <div id="list" aria-label="Papers as a list"><div class="lwrap" id="lwrap"></div></div>
+    <div class="cue" id="cue" aria-hidden="true"><kbd>&#8629;</kbd><span id="cue-t">View Entry</span></div>
+    <section id="panel" aria-live="polite" aria-label="Entry"></section>
+    <noscript
+      ><p style="padding: 24px; color: #eef0f2">
+        The ship log needs JavaScript. The same papers are on the
+        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">publications page</a>.
+      </p></noscript
+    >
+
+    <!-- the bibliography, one JSON block per entry (_layouts/shiplog.liquid) -->
+    <div hidden>{% bibliography --template shiplog --group_by none %}</div>
+    <script>
+      window.SHIPLOG = {{ site.data.shiplog | jsonify }}; SHIPLOG.base = {{ site.baseurl | default: '' | jsonify }}; SHIPLOG.coauthors = {{ site.data.coauthors | jsonify }};
+    </script>
+    <script src="{{ '/assets/shiplog/shiplog.js' | relative_url | bust_file_cache }}"></script>
+    <script src="{{ '/assets/shiplog/scenes.js' | relative_url | bust_file_cache }}"></script>
+    <script src="{{ '/assets/shiplog/places.js' | relative_url | bust_file_cache }}"></script>
+    <script src="{{ '/assets/shiplog/ow.js' | relative_url | bust_file_cache }}"></script>
+  </body>
+</html>

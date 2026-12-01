@@ -1,0 +1,10 @@
+---
+---
+{%- comment -%}One bibliography entry as JSON, read by assets/shiplog/shiplog.js.{%- endcomment -%}
+<script type="application/json" class="shiplog-paper">
+  {"key":{{ entry.key | jsonify }},"title":{{ entry.title | jsonify }},"year":{{ entry.year | jsonify }},"abbr":{{ entry.abbr | jsonify }},"authors":[
+  {%- for author in entry.author_array -%}
+    {"first":{{ author.first | jsonify }},"last":{{ author.last | jsonify }}}{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+  ],"abstract":{{ entry.abstract | jsonify | replace: '</', '<\/' }},"preview":{{ entry.preview | jsonify }},"pdf":{{ entry.pdf | jsonify }},"html":{{ entry.html | jsonify }},"code":{{ entry.code | jsonify }},"website":{{ entry.website | jsonify }},"podcast":{{ entry.podcast | jsonify }},"doi":{{ entry.doi | jsonify }},"month":{{ entry.month | jsonify }},"date":{{ entry.cv_date | jsonify }},"note":{{ entry.note | jsonify }},"bibtex":{% if entry.bibtex_show %}{{ entry.bibtex | hideCustomBibtex | jsonify | replace: '</', '<\/' }}{% else %}null{% endif %}}
+</script>
