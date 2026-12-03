@@ -405,9 +405,42 @@ ul.timeline li::before {
   }
 }
 
-// Below the two-column breakpoint the paper thumbnail takes its full width above the title
+// Below the two-column breakpoint the date column becomes a header row above the entry,
+// starting on the same left edge as the entry text
 @media (max-width: 767.98px) {
-  .date-column.cv-pub-column {
+  .date-column {
     width: auto;
+    padding-left: calc(15px + 0.25rem);
+    text-align: left !important;
+    transform: none;
+  }
+
+  .cv-date-stack {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+
+    .cv-logo {
+      flex: none;
+      width: 48px;
+      height: 48px;
+      margin: 0;
+    }
+
+    .location {
+      margin: 0;
+    }
+  }
+
+  // Papers keep the thumbnail above the date
+  .cv-pub-column .cv-date-stack {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .cv-preview {
+    width: 220px;
+    margin-left: 0;
   }
 }
