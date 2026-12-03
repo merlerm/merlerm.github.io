@@ -1,0 +1,14 @@
+# Pictures shown next to CV entries, keyed by the name the entry carries in
+# assets/json/resume.json: institution, company, organization, awarder or language.
+# Files live in assets/img/cv_logos/.
+"Tübingen AI Center, University of Tübingen": tuebingen-ai-center.png
+"University of Tübingen": uni-tuebingen.png
+"Fondazione Bruno Kessler": fbk.png
+"Aalto University": aalto.svg
+"Aalto University, School of Science": aalto.svg
+"University of Trento": unitn.png
+"ThinkIN": thinkin.png
+"Libera Associazioni Nomi e Numeri Contro le Mafie": libera.svg
+'Associazione Volontaria "Per un Mondo Migliore"': per-un-mondo-migliore.png
+"Italian": flag-it.svg
+"English": flag-gb.svg

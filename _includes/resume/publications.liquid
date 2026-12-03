@@ -3,19 +3,36 @@
   {% for content in publications %}
     <li class="list-group-item">
       <div class="row">
-        <div class="col-xs-2 cl-sm-2 col-md-2 text-center date-column">
+        <div class="col-md-3 text-center date-column cv-pub-column">
           {% if content.releaseDate %} {% assign date = content.releaseDate | split: '-' | join: '.' %} {% else %} {% assign date = '' %} {% endif %}
-          <table class="table-cv">
-            <tbody>
-              <tr>
-                <td>
-                  <span class="badge font-weight-bold text-uppercase align-middle" style="min-width: 75px">{{ date }}</span>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="cv-date-stack">
+            {% if content.preview %}
+              <div class="cv-preview">
+                {% assign preview_path = content.preview | prepend: '/assets/img/publication_preview/' %}
+                {%
+                  include figure.liquid
+                  loading="lazy"
+                  path=preview_path
+                  sizes="160px"
+                  class="rounded"
+                  zoomable=true
+                  avoid_scaling=true
+                  alt=content.name
+                %}
+              </div>
+            {% endif %}
+            <table class="table-cv">
+              <tbody>
+                <tr>
+                  <td>
+                    <span class="badge font-weight-bold text-uppercase align-middle" style="min-width: 75px">{{ date }}</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
-        <div class="col-xs-10 cl-sm-10 col-md-10 mt-2 mt-md-0">
+        <div class="col-md-9 mt-2 mt-md-0">
           <h6 class="title font-weight-bold ml-1 ml-md-4">
             <a href="{{ content.url }}">{{ content.name }}</a>
           </h6>
@@ -27,7 +44,7 @@
   {% endfor %}
   <li class="list-group-item">
     <div class="row">
-      <div class="col-xs-2 cl-sm-2 col-md-2 text-center date-column">
+      <div class="col-md-3 text-center date-column cv-pub-column">
         <table class="table-cv">
           <tbody>
             <tr>
@@ -36,7 +53,7 @@
           </tbody>
         </table>
       </div>
-      <div class="col-xs-10 cl-sm-10 col-md-10 mt-2 mt-md-0">
+      <div class="col-md-9 mt-2 mt-md-0">
         <h6 class="ml-1 ml-md-4" style="font-size: 0.9rem; font-style: italic;">† Denotes equal contribution</h6>
       </div>
     </div>

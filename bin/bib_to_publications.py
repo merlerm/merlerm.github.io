@@ -160,6 +160,7 @@ def entry_to_pub(entry: dict, owner: str) -> dict:
         "venue": derive_venue(entry),
         "date": derive_date(entry),
         "url": derive_url(entry),
+        "preview": collapse_ws(strip_braces(entry.get("preview", ""))) or None,
     }
 
 

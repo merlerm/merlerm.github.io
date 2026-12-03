@@ -120,6 +120,19 @@ a.btncv:hover {
   gap: 12px;
 }
 
+.language-text {
+  flex: 1;
+}
+
+.language-flag {
+  width: 30px;
+  height: 20px;
+  margin-top: 3px;
+  object-fit: cover;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 3px;
+}
+
 .language-name {
   font-family: "Datatype", monospace;
   font-stretch: semi-expanded;
@@ -331,4 +344,70 @@ ul.timeline li::before {
   position: absolute;
   left: 2px;
   top: -0.5rem;
+}
+
+// Date column: logo or paper thumbnail stacked above the date, sharing one centre line
+.cv-date-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+}
+
+// Beside the text, the stack sits midway between the start of the divider line and the entry text
+@media (min-width: 768px) {
+  .cv-date-stack {
+    position: relative;
+    left: 31px;
+  }
+}
+
+// Logo sections keep the date column just wide enough for the date badge and location
+@media (min-width: 768px) {
+  .date-column:not(.cv-pub-column) {
+    flex: 0 0 90px;
+    max-width: 90px;
+    padding: 0;
+
+    + [class*="col-"] {
+      flex: 1 1 0;
+      max-width: none;
+    }
+  }
+}
+
+// Logos sit on a white tile so dark marks stay visible in the dark theme
+.cv-logo {
+  display: block;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 8px;
+  padding: 6px;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 8px;
+}
+
+.cv-preview {
+  width: 160px;
+  max-width: 100%;
+  margin: 0 auto 8px;
+
+  figure {
+    margin: 0;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--global-divider-color);
+  }
+}
+
+// Below the two-column breakpoint the paper thumbnail takes its full width above the title
+@media (max-width: 767.98px) {
+  .date-column.cv-pub-column {
+    width: auto;
+  }
 }

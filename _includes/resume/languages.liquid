@@ -2,7 +2,11 @@
   {% for content in data[1] %}
     <div class="language-item">
       <div class="language-item-header">
-        <div>
+        {% assign flag = site.data.cv_logos[content.language] %}
+        {% if flag %}
+          <img class="language-flag" src="{{ flag | prepend: '/assets/img/cv_logos/' | relative_url }}" alt="" loading="lazy">
+        {% endif %}
+        <div class="language-text">
           <div class="language-name">{{ content.language }}</div>
           <div class="language-fluency">{{ content.fluency }}</div>
         </div>

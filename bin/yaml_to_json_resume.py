@@ -9,6 +9,8 @@ This script is conservative: it maps the `cv` structure from your YAML into a JS
 structure compatible with the website's existing `resume.json` layout.
 """
 
+from __future__ import annotations
+
 from pathlib import Path
 import argparse
 import json
@@ -22,9 +24,19 @@ except Exception as e:
     raise
 
 
-def convert(yaml_data: dict) -> dict:
+def load_previews(bib_path: Path) -> dict:
+    """Map each paper title in the .bib to its preview image file name."""
+    if not bib_path.exists():
+        return {}
+    from bib_to_publications import OWNER_DEFAULT, load_publications
+
+    return {p["title"]: p["preview"] for p in load_publications(bib_path, OWNER_DEFAULT) if p["preview"]}
+
+
+def convert(yaml_data: dict, previews: dict | None = None) -> dict:
     cv = yaml_data.get("cv", {})
     out = {}
+    previews = previews or {}
 
     def strip_md_link(s):
         """Extract plain text from markdown link: [text](url) -> text"""
@@ -140,6 +152,9 @@ def convert(yaml_data: dict) -> dict:
         it["publisher"] = strip_md_italic(p.get("journal"))
         it["releaseDate"] = p.get("date")
         it["url"] = (title_link.group(2) if title_link else None) or p.get("url") or p.get("link")
+        # thumbnail shown on the website CV, the same image as on the publications page
+        if previews.get(it["name"]):
+            it["preview"] = previews[it["name"]]
         # authors -> summary or keep as list under summary
         if p.get("authors"):
             if isinstance(p.get("authors"), list):
@@ -232,6 +247,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--in", dest="input", default="assets/json/resume.yaml")
     parser.add_argument("--out", dest="output", default="assets/json/resume.json")
+    parser.add_argument("--bib", default="_bibliography/papers.bib", help="source of the paper preview images")
     args = parser.parse_args()
 
     input_path = Path(args.input)
@@ -242,7 +258,7 @@ def main():
         sys.exit(2)
 
     data = yaml.safe_load(input_path.read_text(encoding="utf-8"))
-    result = convert(data)
+    result = convert(data, load_previews(Path(args.bib)))
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
