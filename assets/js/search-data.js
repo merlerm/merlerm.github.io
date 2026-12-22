@@ -91,6 +91,9 @@ ninja.data = [{
           section: "News",},{id: "news-bowen-li-and-i-talked-about-coding-agents-for-generalized-task-and-motion-planning-problems-on-the-robopapers-podcast-the-full-episode-is-on-youtube-and-spotify",
           title: 'Bowen Li and I talked about Coding Agents for Generalized Task and Motion...',
           description: "",
+          section: "News",},{id: "news-we-released-a-new-preprint-targeted-reinforcement-learning-via-agentic-programmatic-exploration-led-by-bowen-li-check-out-the-project-website",
+          title: 'We released a new preprint: Targeted Reinforcement Learning via Agentic Programmatic Exploration, led...',
+          description: "",
           section: "News",},{
         id: 'social-email',
         title: 'email',
