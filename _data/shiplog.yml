@@ -43,7 +43,7 @@ threads:
     story:
       - "The two earlier lines meet here. The write, test and fix loop, for which {cwm} needed a hand-built search, is now run by the coding agent itself, and task and motion planning is the natural extension of the system of perception, planning and control that we attempted in {vlm}."
       - "Task and motion planning is the field of Tom Silver's group in Princeton. Our earlier papers already built on his work, and I now work with his group."
-      - "{gentamp} is my first paper there. {empiric} is Yichao Liang's project, to which I contributed."
+      - "{gentamp} is my first paper there. {empiric} is Yichao Liang's project and {edgerunner} is Bowen Li's, and I contributed to both."
       - "What I am working on now extends {gentamp}."
   - id: other
     name: Other work
@@ -133,6 +133,15 @@ papers:
     clip: empiric
     tldr: "A robot agent runs experiments to find the physics its simulator is missing, such as glue, heat or wind, and writes code that adds it. It then plans with the extended simulator, and solves more tasks with fewer interactions than the baselines."
     note: "Yichao Liang's project, to which I contributed."
+  - key: li2026targeted
+    id: edgerunner
+    thread: agentic
+    places: [princeton]
+    short: EdgeRunner
+    venue_long: Preprint, arXiv 2026
+    clip: edgerunner
+    tldr: "A coding agent first tries to solve a long robot task with programs alone. The steps where programs fail show where reinforcement learning is needed, and only those are trained as learned policies. In simulation this does as well as or better than a human expert choosing the steps by hand, and the resulting skills also run on a real Unitree G1 humanoid."
+    note: "Bowen Li's project, to which I contributed."
   - key: hernandez2026qval
     id: qval
     thread: vlm
@@ -201,6 +210,10 @@ leads:
     to: agentic
     forward: "This was 2024, before coding agents such as Claude Code were available. Coding agents now run the write, test and fix loop on their own, which is where {} starts."
     back: "This line starts from {}, where a hand-built tree search ran the write, test and fix loop that coding agents now run on their own."
+  - from: gentamp
+    to: edgerunner
+    forward: "Some skills are hard to write as a program. {} extends this approach with reinforcement learning, which the coding agent uses where programs alone do not work."
+    back: "An extension of {}. A coding agent still writes the program that controls the robot, and it adds reinforcement learning where programs alone do not work."
   - from: viplan
     to: guiding
     forward: "Predicates read by a VLM turned out not to be reliable enough, so the next project, {}, kept the VLM and dropped the predicates."
@@ -220,7 +233,7 @@ rumors:
     from: gentamp
     short: In progress
     text:
-      - "A policy written as code can be read, tested and corrected, and it runs without a language model in the loop. The work that follows Agentic Generalized TAMP builds on these properties."
-      - "Some skills are hard to write as a program and are easier to learn from experience, so we are looking at systems that use both programs and learned policies."
-      - "We are also looking at coding agents for other parts of a robotics pipeline, such as modelling the world and designing the environments a robot learns in."
+      - "How can coding agents get better at solving robotics problems?"
+      - "How well do the programs they write hold up when the world is not quite what they were written for?"
+      - "How else can agents be used to control robots?"
       - "Nothing is published yet."

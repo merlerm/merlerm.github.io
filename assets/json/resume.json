@@ -135,7 +135,15 @@
   ],
   "publications": [
     {
-      "name": "QVal: Cheaply Evaluating Dense Supervision Signals for Long-Horizon LLM Agents",
+      "name": "Targeted Reinforcement Learning via Agentic Programmatic Exploration",
+      "publisher": "arXiv preprint",
+      "releaseDate": "2026-12-17",
+      "url": "https://arxiv.org/pdf/2612.29497",
+      "preview": "edgerunner.png",
+      "summary": "Bowen Li, Ziyong Ma, <strong>Matteo Merler</strong>, Yichao Liang, Yifan Lin, Qianwei Wang, Sebastian Scherer, Ruwan Wickramarachchi, Jonathan Francis, Tom Silver"
+    },
+    {
+      "name": "QVal: Evaluating Dense Supervision Signals for Long-Horizon LLM Agents",
       "publisher": "Advances in Neural Information Processing Systems 39 (NeurIPS 2026), Evaluations and Datasets Track",
       "releaseDate": "2026-12-06",
       "url": "https://arxiv.org/pdf/2606.32034",
